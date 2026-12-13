@@ -31,7 +31,7 @@ Manage courses, pages, and settings on the Loopwise platform — an online cours
 ## Rules
 
 - Always use `--json` for machine-readable output.
-- Always use `--dry-run` before mutating operations (create, push, promote, rollback).
+- Always use `--dry-run` before mutating operations (create, push, promote, rollback, unpublish).
 - Use `--jq` to limit response size and protect your context window.
 - Follow the `next` breadcrumbs in JSON output for suggested next actions.
 - Never deploy or mutate without confirming with the user first.
@@ -121,6 +121,17 @@ loopwise pages rollback my-page --json
 loopwise pages open my-page
 ```
 
+### Taking a page down
+
+```bash
+# Stop serving the page at its address. Every deployment is kept.
+loopwise pages unpublish my-page --json
+
+# Publish it again as it was: promote the deployment the answer named
+# (`deployment.id`; later, `unpublishedDeployment.id` in `pages list --json`).
+loopwise pages promote <deployment-id> --json
+```
+
 ## Querying Data
 
 ```bash
@@ -148,6 +159,7 @@ loopwise graphql query -q '{ courses(perPage: 5) { nodes { id name slug } } }' -
 | `pages push <dir>` | Yes | Upload files to a page via Cloudflare CDN |
 | `pages promote <id>` | Yes | Promote preview to live |
 | `pages rollback <page>` | Yes | Roll back to previous deployment |
+| `pages unpublish <page>` | Yes | Stop serving the page and keep every deployment |
 | `pages deployments <page>` | No | List deployment history |
 | `pages open <page>` | No | Open page in browser |
 | `feedback` | Yes | Report what was confusing, wrong or missing to the Loopwise team |
